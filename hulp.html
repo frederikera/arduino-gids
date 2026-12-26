@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hulp: het werkt niet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e3a62f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body data-pagina="hulp">
+<header class="balk"><nav class="breed" aria-label="Hoofdmenu"><a href="index.html">Kameralarm</a><a href="installatie.html">Klaarmaken</a><a href="missie-1.html">Missie 1</a><a href="missie-2.html">Missie 2</a><a href="missie-3.html">Missie 3</a><a href="hulp.html" aria-current="page">Hulp</a></nav></header>
+<div class="kop"><div class="breed"><h1>Het werkt niet</h1><p>Dat hoort erbij. Ook mensen die dit al jaren doen, zoeken elke dag naar fouten.</p></div></div>
+<main class="breed">
+<section><h2>Probeer dit eerst</h2><ol><li>Trek de USB-kabel uit, wacht vijf tellen en steek hem weer in.</li><li>Kijk of <span class="menu">Hulpmiddelen &gt; Poort</span> nog juist staat. Het nummer kan veranderd zijn.</li><li>Kijk of bij <span class="menu">Hulpmiddelen &gt; Board</span> <b>Arduino Uno</b> gekozen is.</li><li>Kopieer de code opnieuw uit de gids.</li></ol></section>
+<section><h2>Arduino toont oranje letters</h2><p>Veel meldingen zijn in het Engels. Zoek een stukje dat op jouw melding lijkt.</p><details><summary>Fout bij het openen van de seriële poort</summary><p>Arduino vindt je bordje niet, of een ander programma gebruikt de poort. Steek de kabel opnieuw in en kies de poort opnieuw. Staat Arduino twee keer open? Sluit er één.</p></details><details><summary>not in sync, of: programmer is not responding</summary><p>Je computer praat wel, maar het bordje antwoordt niet. Meestal staat de verkeerde poort of het verkeerde bord gekozen. Zit er een draad in pin 0 of 1? Haal die weg.</p></details><details><summary>expected ';' before ...</summary><p>Er ontbreekt een puntkomma. Kijk op de regel <b>boven</b> de regel die gekleurd is.</p></details><details><summary>was not declared in this scope</summary><p>Arduino kent een woord niet. Vaak is het een tikfout. Let op hoofdletters: <code>pinMode</code> is juist, <code>pinmode</code> niet.</p></details><details><summary>expected '}' at end of input</summary><p>Er ontbreekt een accolade. Bij elke <code>{</code> hoort een <code>}</code>.</p></details><details><summary>redefinition of 'void setup()'</summary><p>De code staat er twee keer in. Druk <kbd>Ctrl</kbd>+<kbd>A</kbd>, dan <kbd>Delete</kbd>, en plak de code opnieuw.</p></details></section>
+<section><h2>De upload lukt, maar er gebeurt niets</h2><ul><li>Zit het lange pootje van het lampje aan de kant van de pin?</li><li>Zitten de onderdelen in precies dezelfde rijen als op de tekening?</li><li>Zit de draad echt in GND, en niet in het gaatje ernaast?</li><li>Zit alles diep genoeg?</li></ul></section>
+<section><h2>Nog altijd vast?</h2><p>Vraag hulp aan iemand thuis en toon deze drie dingen. Dan is de fout veel sneller gevonden.</p><ol><li>Een foto van je opstelling, recht van boven.</li><li>De melding onderaan in Arduino. Klik op <b>Foutmeldingen kopiëren</b> als je die knop ziet.</li><li>Eén zin over wat je verwachtte, en één zin over wat er echt gebeurde.</li></ol></section>
+</main>
+<footer><div class="breed">Deze gids gebruikt geen account en geen cookies. Je voortgang blijft in deze browser op deze computer.</div></footer>
+<script src="gids.js"></script>
+</body>
+</html>

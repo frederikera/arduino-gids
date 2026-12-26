@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Je computer klaarmaken</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e3a62f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body data-pagina="installatie">
+<header class="balk"><nav class="breed" aria-label="Hoofdmenu"><a href="index.html">Kameralarm</a><a href="installatie.html" aria-current="page">Klaarmaken</a><a href="missie-1.html">Missie 1</a><a href="missie-2.html">Missie 2</a><a href="missie-3.html">Missie 3</a><a href="hulp.html">Hulp</a></nav></header>
+<div class="kop"><div class="breed"><h1>Je computer klaarmaken</h1><p>Dit hoef je maar één keer te doen. Vraag een volwassene om mee te kijken.</p></div></div>
+<main class="breed">
+<section><div class="let-op"><h3>Is dit een computer van school?</h3><p>Vraag dan eerst aan school of je Arduino mag gebruiken. Zegt de computer dat iets niet mag? Stop dan en vraag het na. Probeer er niet omheen te werken.</p></div></section>
+<section><h2>1. Arduino op je computer zetten</h2>
+<ol class="stappen"><li data-deel=""><label><input type="checkbox"><span>Download <a href="https://downloads.arduino.cc/arduino-1.8.19-windows.zip">Arduino 1.8.19 voor Windows (ZIP)</a>.<small>Dit komt van arduino.cc. Het bestand is groot (210 MB), dus het kan even duren.</small></span></label></li><li data-deel=""><label><input type="checkbox"><span>Open de map <b>Downloads</b>. Klik met de rechtermuisknop op het bestand en kies <b>Alles uitpakken</b>.<small>Dit kan een paar minuten duren.</small></span></label></li><li data-deel=""><label><input type="checkbox"><span>Open de uitgepakte map en dubbelklik op <b>arduino</b>.<small>Het is het bestand met het blauwgroene icoon. Vraagt Windows iets? Laat een volwassene meelezen.</small></span></label></li><li data-deel=""><label><input type="checkbox"><span>Je ziet een wit vlak met <code>void setup()</code> erin. Arduino werkt!</span></label></li></ol>
+<details><summary>Waarom niet het programma uit de download van de doos?</summary><p>Dat is versie 1.8.3 uit 2017. Versie 1.8.19 werkt op dezelfde manier en is nieuwer. Op de site van Arduino vind je ook versie 2. Die ziet er wat anders uit dan in deze gids.</p></details>
+<details><summary>Ik werk op een Mac</summary><p>Neem dan <a href="https://www.arduino.cc/en/software/">Arduino IDE 2</a>. De knoppen staan soms op een andere plaats, maar de code en de tekeningen blijven dezelfde. Gebruik <kbd>Cmd</kbd> in plaats van <kbd>Ctrl</kbd>. De poort heet daar niet COM, maar iets met <b>usbserial</b> of <b>wchusbserial</b>.</p></details></section>
+<section><h2>2. Je bordje verbinden</h2>
+<ol class="stappen"><li data-deel=""><label><input type="checkbox"><span>Steek de blauwe USB-kabel in het bordje en in je computer. Er gaat een lampje aan op het bordje.</span></label></li><li data-deel=""><label><input type="checkbox"><span>Kies in Arduino <span class="menu">Hulpmiddelen &gt; Board</span> en klik op <b>Arduino Uno</b>.<small>Staat er eerst een lijst met groepen? Kies dan Arduino AVR Boards.</small></span></label></li><li data-deel=""><label><input type="checkbox"><span>Kies <span class="menu">Hulpmiddelen &gt; Poort</span> en klik op de poort van je bordje, bijvoorbeeld <b>COM3</b>.<small>Jouw nummer kan anders zijn.</small></span></label></li></ol>
+<div class="weetje"><h3>Welke poort is de juiste?</h3><p>Trek de USB-kabel uit en kijk in de lijst. Steek hem weer in en kijk opnieuw. De poort die erbij komt, is je bordje.</p></div>
+<details><summary>Er komt geen poort bij</summary><ol><li>Probeer een andere USB-aansluiting op je computer.</li><li>Open het Startmenu, typ <b>Apparaatbeheer</b> en open het. Kijk bij <b>Poorten (COM &amp; LPT)</b>. Daar hoort iets te staan met <b>CH340</b>.</li><li>Staat het er niet, of zie je een geel driehoekje? Dan mist Windows een stuurprogramma. Een volwassene kan het halen bij <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html">de maker van de chip (WCH)</a>. Daarvoor heb je meestal beheerdersrechten nodig, dus op een schoolcomputer vraag je dit aan school.</li></ol><p>Het stuurprogramma in de download van de doos komt uit 2009. Gebruik dat liever niet.</p></details></section>
+<div class="einde"><h2>Zie je een poort in de lijst?</h2><div class="rij"><button class="knop" type="button" data-klaar="Ja, het werkt!">Ja, het werkt!</button><a class="knop licht verder" href="missie-1.html" hidden>Naar missie 1</a><a href="hulp.html">Nee, help me zoeken</a></div></div>
+</main>
+<footer><div class="breed">Deze gids gebruikt geen account en geen cookies. Je voortgang blijft in deze browser op deze computer.</div></footer>
+<script src="gids.js"></script>
+</body>
+</html>
