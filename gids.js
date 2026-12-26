@@ -203,7 +203,14 @@ function kleurCode(t) {
 }
 const codeHtml = bron => bron.split('\n').map((r, i) => `<span class="regel" data-n="${i + 1}">${kleurCode(r)}</span>`).join('');
 
-root.GIDS = { SCHEMA, SIM, VAK, nieuwBord, railGat, tekening, icoon, codeHtml };
+/* volledige code van een uitdaging: {{nr:waarde}} volgt het gele vakje van de missie, nieuwe regels worden aangeduid */
+const VOLVAK = /\{\{(\d+):(\d+)\}\}/g;
+const volHtml = (bron, nieuw) => {
+  const v = [...bron.matchAll(VOLVAK)];
+  return bron.replace(VOLVAK, (_, i) => `9999${i}`).split('\n').map((r, i) => `<span class="vregel${nieuw.includes(i + 1) ? ' nieuw' : ''}">${kleurCode(r) || ' '}</span>`).join('')
+    .replace(/<span class="t-nu">9999(\d+)<\/span>/g, (_, i) => `<span class="t-nu" data-volgt="${i}">${v.find(q => q[1] === i)[2]}</span>`);
+};
+root.GIDS = { VOLVAK, volHtml, SCHEMA, SIM, VAK, nieuwBord, railGat, tekening, icoon, codeHtml };
 if (typeof document === 'undefined') return;
 
 /* ================= Pagina ================= */
@@ -276,17 +283,26 @@ if (balk) { $('button', balk).addEventListener('click', naarHuidig); addEventLis
 const blok = $('.codeblok'), vakjes = blok ? $$('pre input', blok) : [];
 const getal = i => Math.min(+i.max, Math.max(+i.min, Math.round(+i.value) || +i.defaultValue));
 vakjes.forEach(i => i.addEventListener('change', () => { i.value = getal(i); }));
-$$('[data-kopieer]').forEach(knop => knop.addEventListener('click', async () => {
-  let n = 0, ok = false;
-  const tekst = $('script', blok).textContent.trim().replace(VAK, () => getal(vakjes[n++])) + '\n';
+async function kopieer(knop, tekst) {
+  let ok = false; const naam = knop.dataset.naam = knop.dataset.naam || knop.textContent;
   try { await navigator.clipboard.writeText(tekst); ok = true; } catch (e) {
     const t = document.createElement('textarea'); t.value = tekst; document.body.append(t); t.select();
     try { ok = document.execCommand('copy'); } catch (f) { ok = false; } t.remove(); knop.focus();
   }
   knop.textContent = ok ? 'Gekopieerd!' : 'Lukt niet: selecteer de code zelf';
-  setTimeout(() => { knop.textContent = 'Kopieer de code'; }, 2500);
+  setTimeout(() => { knop.textContent = naam; }, 2500);
+  return ok;
+}
+$$('[data-kopieer]').forEach(knop => knop.addEventListener('click', async () => {
+  let n = 0;
+  const ok = await kopieer(knop, $('script', blok).textContent.trim().replace(VAK, () => getal(vakjes[n++])) + '\n');
   const li = knop.closest('.stap'); if (ok && li && !isKlaar(li)) setTimeout(() => vink(li, true, true), 700);
 }));
+$$('[data-kopieer-vol]').forEach(knop => knop.addEventListener('click', () => {
+  kopieer(knop, $('script', knop.closest('.volcode')).textContent.trim().replace(VOLVAK, (_, i) => getal(vakjes[i])) + '\n');
+}));
+const volg = () => $$('[data-volgt]').forEach(s => { s.textContent = getal(vakjes[s.dataset.volgt]); });
+vakjes.forEach(i => i.addEventListener('input', volg)); if (vakjes.length) volg();
 $$('.uitleg li').forEach(li => {
   const [a, b] = li.dataset.regels.split('-').map(Number);
   const wijs = aan => $$('.regel').forEach(r => { const n = +r.dataset.n; if (n >= a && n <= (b || a)) r.classList.toggle('kijk', aan); });
